@@ -56,12 +56,12 @@ def merge_referendum_and_areas(referendum, regions_and_departments):
     France, like Guadaloupe, Reunion, or Tahiti.
     """
     referendum_clean = referendum.copy()
-    referendum_clean['Depart code'] = referendum_clean[
-        'Depart code'
+    referendum_clean['Department code'] = referendum_clean[
+        'Department code'
     ].astype(str)
-    mask_no_z = ~referendum_clean['Depart code'].str.contains('Z', na=False)
+    mask_no_z = ~referendum_clean['Department code'].str.contains('Z', na=False)
     referendum_clean = referendum_clean[mask_no_z]
-    referendum_clean['code_dep'] = referendum_clean['Depart code'].apply(
+    referendum_clean['code_dep'] = referendum_clean['Department code'].apply(
         lambda x: f"{int(x):02d}" if x.isdigit() else x
     )
     merged = pd.merge(
